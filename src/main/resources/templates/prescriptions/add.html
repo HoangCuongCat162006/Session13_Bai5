@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm đơn thuốc</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="mb-3">Thêm đơn thuốc mới</h3>
+
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/prescriptions/save}" th:object="${prescriptionForm}" method="post">
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="form-group">
+                    <label>Mã bệnh nhân</label>
+                    <input type="text" th:field="*{patientCode}" class="form-control" placeholder="Nhập mã bệnh nhân">
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                Chi tiết thuốc
+            </div>
+            <div class="card-body">
+                <div class="row font-weight-bold mb-2">
+                    <div class="col-md-7">Thuốc</div>
+                    <div class="col-md-5">Số lượng</div>
+                </div>
+
+                <div class="row mb-2" th:each="detail, status : *{details}">
+                    <div class="col-md-7">
+                        <select th:field="*{details[__${status.index}__].medicineId}" class="form-control">
+                            <option value="">-- Chọn thuốc --</option>
+                            <option th:each="medicine : ${medicines}"
+                                    th:value="${medicine.id}"
+                                    th:text="${medicine.name + ' (' + medicine.unit + ')'}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-5">
+                        <input type="number" min="0"
+                               th:field="*{details[__${status.index}__].quantity}"
+                               class="form-control"
+                               placeholder="Nhập số lượng">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Lưu đơn thuốc</button>
+        <a th:href="@{/templates/prescriptions}" class="btn btn-secondary">Quay lại danh sách</a>
+    </form>
+</div>
+</body>
+</html>

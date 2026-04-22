@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách đơn thuốc</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Quản lý đơn thuốc</h3>
+        <a th:href="@{/prescriptions/add}" class="btn btn-primary">Thêm đơn thuốc mới</a>
+    </div>
+
+    <form th:action="@{/templates/prescriptions}" method="get" class="form-inline mb-3">
+        <input type="text" name="patientCode" class="form-control mr-2"
+               placeholder="Nhập mã bệnh nhân" th:value="${patientCode}">
+        <button type="submit" class="btn btn-info mr-2">Tìm kiếm</button>
+        <a th:href="@{/templates/prescriptions}" class="btn btn-secondary">Làm mới</a>
+    </form>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="thead-dark">
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Mã bệnh nhân</th>
+                    <th>Chi tiết thuốc</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(prescriptions)}">
+                    <td colspan="3" class="text-center">Không có dữ liệu</td>
+                </tr>
+
+                <tr th:each="prescription : ${prescriptions}">
+                    <td th:text="${prescription.id}"></td>
+                    <td th:text="${prescription.patientCode}"></td>
+                    <td>
+                        <ul class="mb-0 pl-3">
+                            <li th:each="detail : ${prescription.details}">
+                                <span th:text="${detail.medicine.name}"></span>
+                                -
+                                <span th:text="${detail.quantity}"></span>
+                                <span th:text="${detail.medicine.unit}"></span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
